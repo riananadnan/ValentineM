@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Game</title>
+
+<style>
+html,body{
+  margin:0;
+  height:100%;
+  background:black;
+}
+
+/* FULL SCREEN GAME */
+.game{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* EACH SCREEN */
+.screen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+}
+
+.screen img{
+  width:100%;
+  height:100%;
+  object-fit:fill;   /* cover full */
+}
+
+.active{
+  display:block;
+}
+
+/* INVISIBLE BUTTON */
+.btn{
+  position:absolute;
+  cursor:pointer;
+  background:transparent;
+}
+</style>
+</head>
+
+<body>
+<div class="game">
+
+<!-- START -->
+<div id="start" class="screen active">
+  <img src="images/bg.png">
+
+  <div class="btn"
+       style="top:58%; left:39%; width:12%; height:15%;"
+       onclick="go('q1')"></div>
+
+  <div class="btn"
+       style="top:58%; left:55%; width:13%; height:8%;"
+       onclick="go('sad')"></div>
+</div>
+
+
+<!-- Q1 -->
+<div id="q1" class="screen">
+  <img src="images/q1.png">
+
+  <div class="btn" style="top:45%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:52%; left:38%; width:24%; height:7%;" onclick="go('q2')"></div>
+  <div class="btn" style="top:59%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:66%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+</div>
+
+
+<!-- Q2 -->
+<div id="q2" class="screen">
+  <img src="images/q2.png">
+
+  <div class="btn" style="top:45%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:52%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:59%; left:38%; width:24%; height:7%;" onclick="go('q3')"></div>
+  <div class="btn" style="top:66%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+</div>
+
+
+<!-- Q3 -->
+<div id="q3" class="screen">
+  <img src="images/q3.png">
+
+  <div class="btn" style="top:45%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:52%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:59%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:66%; left:38%; width:24%; height:7%;" onclick="go('q4')"></div>
+</div>
+
+
+<!-- Q4 -->
+<div id="q4" class="screen">
+  <img src="images/q4.png">
+
+  <div class="btn" style="top:45%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:52%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:59%; left:38%; width:24%; height:7%;" onclick="go('q5')"></div>
+  <div class="btn" style="top:66%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+</div>
+
+
+<!-- Q5 -->
+<div id="q5" class="screen">
+  <img src="images/q5.png">
+
+  <div class="btn" style="top:45%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:52%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:59%; left:38%; width:24%; height:7%;" onclick="wrong()"></div>
+  <div class="btn" style="top:66%; left:38%; width:24%; height:7%;" onclick="go('yay')"></div>
+</div>
+
+
+<!-- WRONG -->
+<div id="sad" class="screen">
+  <img src="images/sad.png">
+</div>
+
+
+<!-- YAY -->
+<div id="yay" class="screen">
+  <img src="images/yay.png">
+  <div class="btn" style="bottom:10%; left:43%; width:14%; height:8%;" onclick="go('a1')"></div>
+</div>
+
+
+<!-- AFTER -->
+<div id="a1" class="screen">
+  <img src="images/a1.png">
+  <div class="btn" style="bottom:10%; left:43%; width:14%; height:8%;" onclick="go('a2')"></div>
+</div>
+
+<div id="a2" class="screen">
+  <img src="images/a2.png">
+  <div class="btn" style="bottom:10%; left:43%; width:24%; height:35%;" onclick="go('a3')"></div>
+</div>
+
+<div id="a3" class="screen">
+  <img src="images/a3.png">
+  <div class="btn" style="bottom:10%; left:43%; width:14%; height:28%;" onclick="go('a4')"></div>
+</div>
+
+<div id="a4" class="screen">
+  <img src="images/a4.png">
+  <div class="btn" style="bottom:10%; left:43%; width:14%; height:25%;" onclick="go('a5')"></div>
+</div>
+
+<div id="a5" class="screen">
+  <img src="images/a5.png">
+</div>
+
+</div>
+
+
+<script>
+let currentScreen = "start";
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  currentScreen = id;
+}
+
+function wrong(){
+  let temp = currentScreen;
+  go('sad');
+  setTimeout(()=>{ go(temp); },1000);
+}
+</script>
+
+</body>
+</html>
